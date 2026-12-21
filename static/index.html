@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>netman</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="/icon.svg" alt="" width="24" height="24"><span>netman</span></div>
+  <nav id="tabs" aria-label="Sections">
+    <a href="#devices">Devices</a><a href="#gateway">Gateway</a><a href="#tools">Tools</a><a href="#activity">Activity</a>
+  </nav>
+  <div class="scanbar">
+    <span id="scan-status" role="status"></span>
+    <label class="sr" for="range">Address range to scan</label>
+    <input id="range" class="mono" size="18" spellcheck="false" autocomplete="off">
+    <button id="scan" class="primary">Scan</button>
+  </div>
+</header>
+<div id="progress"><i></i></div>
+<dl id="strip" class="strip"></dl>
+<p id="problem" class="problem" role="alert" hidden></p>
+
+<main>
+  <section id="view-devices">
+    <div id="review" class="review" hidden></div>
+    <div class="toolbar">
+      <label class="sr" for="filter">Filter devices</label>
+      <input id="filter" type="search" placeholder="Filter by name, IP, MAC, vendor, port" size="36">
+      <div class="seg" id="seg" role="group" aria-label="Show"></div>
+      <label class="sr" for="conn">Connection</label>
+      <select id="conn"><option value="">Any connection</option><option value="ethernet">Ethernet</option><option value="2.4 GHz">Wi-Fi 2.4 GHz</option><option value="5 GHz">Wi-Fi 5 GHz</option><option value="guest">Guest Wi-Fi</option></select>
+      <a class="button push" href="/devices.csv">Export CSV</a>
+    </div>
+    <div class="scroll"><table id="table"><thead><tr></tr></thead><tbody></tbody></table></div>
+    <p id="empty" class="empty" hidden></p>
+  </section>
+
+  <section id="view-gateway" hidden>
+    <div class="toolbar"><div class="seg" id="hours" role="group" aria-label="Time range"></div>
+      <a class="button push" id="gw-link" target="_blank" rel="noreferrer">Open gateway page</a></div>
+    <div class="cols">
+      <article class="panel wide"><h2>Internet traffic</h2><div id="c-wan" class="chart"></div></article>
+      <article class="panel wide"><h2>Ping time</h2><div id="c-lat" class="chart"></div></article>
+      <article class="panel"><h2>Fiber signal</h2><div id="fiber"></div></article>
+      <article class="panel"><h2>Connection</h2><dl id="wan" class="facts"></dl></article>
+      <article class="panel"><h2>Wi-Fi radios</h2><div id="radios" class="scroll"></div></article>
+      <article class="panel"><h2>Ethernet ports</h2><div id="lanports" class="scroll"></div></article>
+      <article class="panel wide"><h2>Pages behind the access code</h2><div id="code"></div><div id="protected"></div></article>
+      <article class="panel wide"><h2>Firewall log</h2><div id="fwlog"><button id="load-log">Load log</button></div></article>
+    </div>
+  </section>
+
+  <section id="view-tools" hidden>
+    <form id="tool-form" class="toolbar">
+      <label for="host">Host</label>
+      <input id="host" class="mono" list="hosts" placeholder="192.168.1.1 or example.com" size="30" autocomplete="off" spellcheck="false">
+      <datalist id="hosts"></datalist>
+      <button class="primary" data-tool="ping">Ping</button>
+      <button type="button" data-tool="trace">Trace route</button>
+      <button type="button" data-tool="dns">DNS lookup</button>
+      <span class="gap"></span>
+      <label for="ports">Ports</label><input id="ports" class="mono" value="common" size="12" spellcheck="false">
+      <button type="button" data-tool="ports">Scan ports</button>
+    </form>
+    <div id="tool-out" class="out big" role="log" aria-label="Tool output"><p class="hint">Enter a host and choose a tool. Ports takes “common”, a range such as 1-1024, or a list such as 80,443.</p></div>
+    <form id="wol-form" class="toolbar">
+      <label for="wol">Wake on LAN</label><input id="wol" class="mono" placeholder="00:11:22:33:44:55" size="20" spellcheck="false">
+      <button>Send wake packet</button><span id="wol-msg" role="status"></span>
+    </form>
+  </section>
+
+  <section id="view-activity" hidden>
+    <div class="toolbar"><div class="seg" id="evseg" role="group" aria-label="Show"></div></div>
+    <div id="events" class="scroll"></div>
+  </section>
+</main>
+<aside id="drawer" aria-label="Device details" hidden></aside>
+<script src="/app.js"></script>
+</body>
+</html>

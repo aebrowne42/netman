@@ -1,0 +1,10 @@
+# Private: inventory, history, log and the encrypted access code
+data/
+*.db
+*.db-*
+*.log
+*.csv
+
+__pycache__/
+*.pyc
+.claude/
